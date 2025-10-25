@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aurora-X Finance</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body class="antialiased">
+  <div id="bg">
+    <canvas id="particles"></canvas>
+    <div id="aurora"></div>
+  </div>
+
+  <header class="container mx-auto px-6 py-6 flex items-center justify-between z-10 relative">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full shadow-lg flex items-center justify-center" id="logo"></div>
+      <div>
+        <h1 class="text-white font-bold text-lg">Aurora-X Finance</h1>
+        <p class="text-slate-300 text-xs">Dark Sci‑Fi • DeFi • Auroras</p>
+      </div>
+    </div>
+    <div class="hidden md:flex gap-4 items-center">
+      <nav class="text-slate-200">
+        <a href="#features" class="mr-4">Features</a>
+        <a href="#staking" class="mr-4">Staking</a>
+        <a href="#tokenomics" class="mr-4">Tokenomics</a>
+        <button id="connectWallet" class="px-3 py-2 rounded" style="background:linear-gradient(90deg,#5eead4,#6fa8ff);color:#021426">Connect Wallet</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-6 relative z-10">
+    <section class="mt-8 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h2 class="text-4xl font-extrabold text-white leading-tight">Aurora-X Finance</h2>
+        <p class="mt-4 text-slate-300 max-w-xl" id="tagline">The Next Evolution of Decentralized Finance.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#staking" class="px-5 py-3 rounded font-semibold" style="background:linear-gradient(90deg,#5eead4,#6fa8ff);color:#021426">Get Started</a>
+          <a href="#tokenomics" class="px-5 py-3 rounded border border-slate-700 text-slate-200">Tokenomics</a>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl card" style="background:rgba(2,6,23,0.6);backdrop-filter: blur(6px);">
+        <h3 class="text-xl font-semibold text-white">Staking Simulator</h3>
+        <p class="text-slate-400 text-sm mt-1">Estimate rewards with compound monthly APY.</p>
+        <div class="mt-4">
+          <label class="text-slate-300 text-sm">Amount (AURORA)</label>
+          <input id="amount" type="number" class="w-full p-2 rounded mt-1 bg-slate-900 text-white" placeholder="1000">
+          <label class="text-slate-300 text-sm mt-3 block">Duration (months)</label>
+          <input id="months" type="number" class="w-full p-2 rounded mt-1 bg-slate-900 text-white" placeholder="6">
+          <button id="simulateBtn" class="mt-4 w-full px-4 py-2 rounded font-semibold" style="background:linear-gradient(90deg,#5eead4,#6fa8ff);color:#021426">Calculate</button>
+          <div id="result" class="mt-3 text-slate-300"></div>
+          <canvas id="apyChart" class="mt-4 bg-transparent"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-xl card" style="background:rgba(2,6,23,0.6)">
+        <h4 class="text-white font-semibold">Secure Staking</h4>
+        <p class="text-slate-400 text-sm mt-2">Audited smart contracts and transparent rewards.</p>
+      </div>
+      <div class="p-6 rounded-xl card" style="background:rgba(2,6,23,0.6)">
+        <h4 class="text-white font-semibold">Yield Farming</h4>
+        <p class="text-slate-400 text-sm mt-2">Optimized pools for long-term and short-term strategies.</p>
+      </div>
+      <div class="p-6 rounded-xl card" style="background:rgba(2,6,23,0.6)">
+        <h4 class="text-white font-semibold">Governance DAO</h4>
+        <p class="text-slate-400 text-sm mt-2">Token holders vote on protocol upgrades.</p>
+      </div>
+    </section>
+
+    <section id="tokenomics" class="mt-12 p-6 rounded-xl card" style="background:rgba(2,6,23,0.6)">
+      <h3 class="text-white text-2xl font-semibold">Tokenomics</h3>
+      <ul class="text-slate-300 mt-4 text-sm space-y-2">
+        <li>• Total Supply: 1,000,000,000 AURORA</li>
+        <li>• 40% Liquidity & Farming</li>
+        <li>• 20% Community Rewards</li>
+        <li>• 15% Team (vested)</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="py-6 text-center text-sm text-slate-400 z-10 relative">© <span id="year"></span> Aurora-X Finance — Not financial advice</footer>
+
+</body>
+</html>
